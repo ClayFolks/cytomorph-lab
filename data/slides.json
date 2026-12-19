@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "disclaimer": "For Research & Educational Use Only — Not for Clinical Diagnosis.",
+  "slides": [
+    {
+      "id": "benign-epithelial",
+      "name": "Benign epithelial",
+      "tier": "free",
+      "seed": 1101,
+      "description": "Uniform, small, round nuclei with abundant cytoplasm and fine, even chromatin.",
+      "truth": "benign",
+      "params": {
+        "count": 46,
+        "nucRadius": [
+          11,
+          13
+        ],
+        "sizeJitter": 0.08,
+        "ncTarget": 0.22,
+        "irregularity": 0.05,
+        "lobes": 0,
+        "chromatinNoise": 0.1,
+        "hyperchromasia": 0.15,
+        "mitoses": 0,
+        "overlap": 0.05,
+        "cluster": 0.2
+      }
+    },
+    {
+      "id": "reactive-hyperplasia",
+      "name": "Reactive hyperplasia",
+      "tier": "pro",
+      "seed": 2202,
+      "description": "Mildly enlarged but still uniform nuclei with visible nucleoli, a reactive rather than atypical pattern.",
+      "truth": "benign",
+      "params": {
+        "count": 50,
+        "nucRadius": [
+          13,
+          16
+        ],
+        "sizeJitter": 0.14,
+        "ncTarget": 0.3,
+        "irregularity": 0.08,
+        "lobes": 0,
+        "chromatinNoise": 0.16,
+        "hyperchromasia": 0.25,
+        "mitoses": 0,
+        "overlap": 0.1,
+        "cluster": 0.35
+      }
+    },
+    {
+      "id": "mild-dysplasia",
+      "name": "Mild dysplasia",
+      "tier": "pro",
+      "seed": 3303,
+      "description": "Moderately enlarged nuclei, modest size variation, and slightly coarser chromatin.",
+      "truth": "borderline",
+      "params": {
+        "count": 54,
+        "nucRadius": [
+          15,
+          19
+        ],
+        "sizeJitter": 0.22,
+        "ncTarget": 0.42,
+        "irregularity": 0.14,
+        "lobes": 1,
+        "chromatinNoise": 0.26,
+        "hyperchromasia": 0.4,
+        "mitoses": 1,
+        "overlap": 0.15,
+        "cluster": 0.45
+      }
+    },
+    {
+      "id": "severe-nuclear-atypia",
+      "name": "Severe nuclear atypia",
+      "tier": "free",
+      "seed": 4404,
+      "description": "Markedly enlarged, hyperchromatic nuclei with irregular outlines, coarse chromatin, and scant cytoplasm.",
+      "truth": "atypical",
+      "params": {
+        "count": 58,
+        "nucRadius": [
+          18,
+          24
+        ],
+        "sizeJitter": 0.32,
+        "ncTarget": 0.66,
+        "irregularity": 0.26,
+        "lobes": 2,
+        "chromatinNoise": 0.42,
+        "hyperchromasia": 0.75,
+        "mitoses": 2,
+        "overlap": 0.25,
+        "cluster": 0.6
+      }
+    },
+    {
+      "id": "mitotic-rich-cluster",
+      "name": "Mitotic-rich cluster",
+      "tier": "pro",
+      "seed": 5505,
+      "description": "A crowded cluster with several dark mitotic figures and variably sized nuclei.",
+      "truth": "atypical",
+      "params": {
+        "count": 64,
+        "nucRadius": [
+          15,
+          21
+        ],
+        "sizeJitter": 0.28,
+        "ncTarget": 0.55,
+        "irregularity": 0.18,
+        "lobes": 1,
+        "chromatinNoise": 0.34,
+        "hyperchromasia": 0.6,
+        "mitoses": 7,
+        "overlap": 0.45,
+        "cluster": 0.9
+      }
+    },
+    {
+      "id": "pleomorphic-field",
+      "name": "Pleomorphic field",
+      "tier": "pro",
+      "seed": 6606,
+      "description": "Striking variation in nuclear size and shape, including giant and bizarre forms.",
+      "truth": "atypical",
+      "params": {
+        "count": 52,
+        "nucRadius": [
+          12,
+          28
+        ],
+        "sizeJitter": 0.5,
+        "ncTarget": 0.58,
+        "irregularity": 0.32,
+        "lobes": 3,
+        "chromatinNoise": 0.45,
+        "hyperchromasia": 0.65,
+        "mitoses": 3,
+        "overlap": 0.2,
+        "cluster": 0.3
+      }
+    }
+  ],
+  "features": [
+    {
+      "id": "ncRatio",
+      "name": "Nuclear-to-cytoplasmic (N:C) ratio",
+      "unit": "ratio",
+      "description": "Nucleus area divided by the surrounding cytoplasm area. Atypical cells often have less cytoplasm relative to the nucleus.",
+      "radarLabel": "N:C ratio"
+    },
+    {
+      "id": "chromatin",
+      "name": "Chromatin heterogeneity",
+      "unit": "index 0–1",
+      "description": "Shannon entropy of nuclear staining intensity plus local texture variance. Coarse, uneven chromatin raises the index.",
+      "radarLabel": "Chromatin"
+    },
+    {
+      "id": "area",
+      "name": "Nuclear area",
+      "unit": "px²",
+      "description": "Pixel area of the segmented nucleus. Enlargement relative to the slide's typical nucleus contributes to atypia.",
+      "radarLabel": "Enlargement"
+    },
+    {
+      "id": "pleomorphism",
+      "name": "Pleomorphism index",
+      "unit": "index",
+      "description": "Slide-level coefficient of variation of nuclear area, describing how much nuclei differ in size.",
+      "radarLabel": "Size deviation"
+    },
+    {
+      "id": "circularity",
+      "name": "Circularity",
+      "unit": "0–1",
+      "description": "4π × area / perimeter². A perfect circle scores 1; irregular outlines score lower.",
+      "radarLabel": "Irregular outline"
+    },
+    {
+      "id": "boundary",
+      "name": "Boundary irregularity",
+      "unit": "index",
+      "description": "Fractal-like roughness estimated from the perimeter growth between fine and coarse boundary sampling, combined with convexity deficit.",
+      "radarLabel": "Boundary roughness"
+    }
+  ],
+  "referenceRanges": {
+    "ncRatio": {
+      "benign": [
+        0.1,
+        0.35
+      ],
+      "borderline": [
+        0.35,
+        0.5
+      ],
+      "suspicious": [
+        0.5,
+        1.5
+      ]
+    },
+    "chromatin": {
+      "benign": [
+        0,
+        0.45
+      ],
+      "borderline": [
+        0.45,
+        0.62
+      ],
+      "suspicious": [
+        0.62,
+        1
+      ]
+    },
+    "circularity": {
+      "benign": [
+        0.85,
+        1
+      ],
+      "borderline": [
+        0.72,
+        0.85
+      ],
+      "suspicious": [
+        0,
+        0.72
+      ]
+    },
+    "boundary": {
+      "benign": [
+        0,
+        0.12
+      ],
+      "borderline": [
+        0.12,
+        0.22
+      ],
+      "suspicious": [
+        0.22,
+        1
+      ]
+    },
+    "enlargement": {
+      "benign": [
+        0,
+        1.25
+      ],
+      "borderline": [
+        1.25,
+        1.7
+      ],
+      "suspicious": [
+        1.7,
+        6
+      ]
+    },
+    "pleomorphism": {
+      "benign": [
+        0,
+        0.2
+      ],
+      "borderline": [
+        0.2,
+        0.32
+      ],
+      "suspicious": [
+        0.32,
+        1
+      ]
+    }
+  },
+  "scoring": {
+    "weights": {
+      "ncRatio": 0.28,
+      "chromatin": 0.22,
+      "enlargement": 0.18,
+      "irregularity": 0.17,
+      "sizeDeviation": 0.1,
+      "mitosis": 0.05
+    },
+    "classes": [
+      {
+        "id": "benign",
+        "label": "Benign-appearing",
+        "max": 35
+      },
+      {
+        "id": "atypical",
+        "label": "Atypical",
+        "max": 62
+      },
+      {
+        "id": "suspicious",
+        "label": "Suspicious",
+        "max": 100
+      }
+    ],
+    "slideClasses": [
+      {
+        "id": "low",
+        "label": "Low atypia",
+        "max": 35
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate atypia",
+        "max": 60
+      },
+      {
+        "id": "high",
+        "label": "High atypia",
+        "max": 100
+      }
+    ]
+  },
+  "defaults": {
+    "maxDimension": 720,
+    "minNucleusArea": 40
+  }
+}
