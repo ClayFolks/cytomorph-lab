@@ -1,0 +1,21 @@
+{
+  "name": "cytomorph-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-native cell morphology and nuclear atypia analyzer with real-time canvas segmentation, morphometric features, and an explainable Atypia Risk Index. For research and educational use only.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clayfolks.github.io/cytomorph-lab/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/cytomorph-lab.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}

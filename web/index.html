@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Made by Farbod Yekta. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CytoMorph Lab: browser-native cell morphology and nuclear atypia analyzer with real-time canvas segmentation, morphometric features, and an explainable Atypia Risk Index. For research and educational use only.">
+  <meta name="theme-color" content="#0a1418">
+  <title>CytoMorph Lab · Cell Morphology &amp; Nuclear Atypia Analyzer</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="disclaimer" role="note"><strong>For Research &amp; Educational Use Only — Not for Clinical Diagnosis.</strong> Synthetic slides are procedurally generated illustrations, not patient data.</div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icons/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>CytoMorph <span>Lab</span></h1>
+        <p>Cell morphology &amp; nuclear atypia analyzer · runs in your browser</p>
+      </div>
+    </div>
+    <div id="pro-slot" class="pro-slot"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel controls">
+      <div class="panel-head"><h2>Slides</h2><span class="muted">6 built-in</span></div>
+      <div id="slides" class="slides"></div>
+
+      <div class="upload" id="upload-box">
+        <label class="btn ghost wide" for="upload">⬆ Upload microscopy image (PNG/JPEG)</label>
+        <input id="upload" type="file" accept="image/png,image/jpeg" hidden>
+        <p class="muted small" id="upload-note">Images never leave your device.</p>
+      </div>
+
+      <div class="panel-head sub"><h2>Overlays</h2></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="ov-contours" checked> Segmentation contours</label>
+        <label><input type="checkbox" id="ov-heat"> Per-cell atypia heatmap</label>
+        <label><input type="checkbox" id="ov-boxes"> Bounding boxes</label>
+        <label><input type="checkbox" id="ov-ids" checked> Cell IDs</label>
+        <label><input type="checkbox" id="ov-cyto"> Cytoplasm territories</label>
+      </div>
+
+      <div class="panel-head sub"><h2>Segmentation tuning</h2><span class="lock-hint" id="tune-lock"></span></div>
+      <div id="tuning" class="tuning">
+        <label>Threshold bias <output id="bias-out">0.00</output><input id="bias" type="range" min="-0.3" max="0.3" step="0.01" value="0"></label>
+        <label>Minimum nucleus area <output id="minarea-out">40 px²</output><input id="minarea" type="range" min="15" max="200" step="5" value="40"></label>
+        <label class="inline"><input type="checkbox" id="split" checked> Separate touching nuclei (watershed)</label>
+        <button id="reset-tuning" class="btn ghost tiny">Reset tuning</button>
+      </div>
+
+      <div class="panel-head sub"><h2>Reports</h2></div>
+      <div class="row wrap">
+        <button id="export-csv" class="btn ghost">⬇ CSV</button>
+        <button id="export-json" class="btn ghost">⬇ JSON</button>
+        <button id="compare-btn" class="btn ghost">⇄ Compare slides</button>
+      </div>
+    </aside>
+
+    <section class="panel viewer">
+      <div class="panel-head">
+        <h2 id="slide-title">Benign epithelial</h2>
+        <span class="muted" id="slide-desc"></span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="canvas" width="720" height="540" aria-label="Slide with segmentation overlay. Click a nucleus to inspect it."></canvas>
+        <div id="busy" class="busy" hidden>Analyzing…</div>
+      </div>
+      <p class="hint">Click any nucleus to inspect its morphometry. Hover to preview its ID and score.</p>
+
+      <div class="summary" id="summary"></div>
+
+      <div id="compare" class="compare" hidden>
+        <div class="panel-head"><h3>Benign vs. atypical comparison</h3><button class="btn ghost tiny" id="compare-close">Close</button></div>
+        <div class="compare-grid">
+          <figure><canvas id="cmp-a" width="360" height="270"></canvas><figcaption id="cmp-a-cap"></figcaption></figure>
+          <figure><canvas id="cmp-b" width="360" height="270"></canvas><figcaption id="cmp-b-cap"></figcaption></figure>
+        </div>
+        <table class="tbl" id="cmp-table"></table>
+      </div>
+    </section>
+
+    <aside class="panel inspector">
+      <div class="panel-head"><h2>Cell inspector</h2><span class="muted" id="cell-count"></span></div>
+      <div id="inspector"><p class="muted">Click a nucleus on the slide to see its measurements, radar chart, and explanation.</p></div>
+
+      <div class="panel-head sub"><h2>Detected cells</h2></div>
+      <div class="table-wrap"><table class="tbl" id="cells-table"></table></div>
+
+      <div class="panel-head sub"><h2>Reference ranges</h2></div>
+      <table class="tbl small" id="ranges"></table>
+    </aside>
+  </main>
+
+  <footer class="footer"><span>CytoMorph Lab · ClayFolks · MIT License</span><span>For Research &amp; Educational Use Only — Not for Clinical Diagnosis.</span></footer>
+
+  <script src="./js/pro-gate.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

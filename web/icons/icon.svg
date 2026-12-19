@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Made by Farbod Yekta. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#134e4a"/><stop offset="1" stop-color="#0a1418"/></linearGradient>
+    <radialGradient id="cy" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#f9c6d6"/><stop offset="1" stop-color="#e79ab3"/></radialGradient>
+    <radialGradient id="nu" cx="0.4" cy="0.4" r="0.7"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4c1d95"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="236" cy="262" rx="160" ry="136" fill="url(#cy)" stroke="#fbcfe8" stroke-width="6"/>
+  <path d="M236 170 C300 160 340 210 326 262 C316 312 270 350 222 338 C168 326 146 270 168 226 C182 194 206 176 236 170 Z" fill="url(#nu)"/>
+  <circle cx="222" cy="236" r="14" fill="#c4b5fd" opacity="0.8"/>
+  <circle cx="262" cy="286" r="10" fill="#c4b5fd" opacity="0.7"/>
+  <circle cx="214" cy="296" r="8" fill="#ddd6fe" opacity="0.7"/>
+  <circle cx="330" cy="330" r="74" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="18"/>
+  <path d="M384 384 L444 444" stroke="#22d3ee" stroke-width="26" stroke-linecap="round"/>
+  <path d="M150 150 L150 112 L188 112 M322 112 L360 112 L360 150" stroke="#5eead4" stroke-width="12" fill="none" stroke-linecap="round"/>
+</svg>

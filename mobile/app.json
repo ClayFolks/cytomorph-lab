@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "CytoMorph Lab",
+    "slug": "cytomorph-lab",
+    "version": "1.0.0",
+    "description": "Cell morphology and nuclear atypia companion: browse synthetic cytology slides, review morphometric summaries and reference ranges. For research and educational use only. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a1418"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.cytomorphlab"
+    },
+    "android": {
+      "package": "com.clayfolks.cytomorphlab",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0a1418"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}
