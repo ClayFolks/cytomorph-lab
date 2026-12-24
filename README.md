@@ -30,7 +30,7 @@ The analyzer is free for its core features (about 25% of the features). Pro unlo
 - Benign vs. atypical side-by-side comparison
 - CSV and JSON report export
 
-- [Unlock Pro with the $19.99 ClayFolks All-Access Pass](https://payhip.com/b/DQT94)
+- [Unlock Pro with the $29.99 ClayFolks All-Access Pass](https://payhip.com/b/DQT94)
 
 To activate, click **Unlock Pro** in the top bar and paste the license key from your Payhip download. A CytoMorph Lab key (`CF-CML-…`) or an All-Access Pass key (`CF-ALL-…`) unlocks Pro. The key is checked on your device, and Pro stays unlocked in that browser until you click **Clear / Lock**.
 

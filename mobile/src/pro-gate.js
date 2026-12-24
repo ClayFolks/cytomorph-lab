@@ -160,7 +160,7 @@
  *     var pro = ClayFolksPro.init({
  *       app: 'soundscape-mixer',              // slug or 3-letter code
  *       buyAppUrl: 'https://payhip.com/b/XXXX',   // $4.99 app license (fill in after Payhip product exists)
- *       buyAllUrl: 'https://payhip.com/b/YYYY',   // $19.99 All-Access Pass
+ *       buyAllUrl: 'https://payhip.com/b/YYYY',   // $29.99 All-Access Pass
  *       mount: '#pro-slot',                   // optional element for the status badge + Unlock Pro button
  *       freeLabel: 'Free Tier · ~25% features',
  *       onChange: function (state) { applyGating(!state.unlocked); }
@@ -346,8 +346,8 @@
         '<h2 id="' + titleId + '">Unlock Pro · ' + esc(ctl.app.name) + '</h2>' +
         '<p class="cfp-status" data-cfp="status"></p>' +
         '<div class="cfp-plans">' +
-          '<a class="cfp-plan" data-cfp="buy-app" target="_blank" rel="noopener noreferrer"' + (buyApp ? ' href="' + esc(buyApp) + '"' : ' aria-disabled="true"') + '>' + (opts.appLicenseListed === false ? '<strong>$19.99</strong><span>All-Access Pass unlocks ' + esc(ctl.app.name) + ' Pro</span>' : '<strong>$4.99</strong><span>' + esc(ctl.app.name) + ' Pro license</span>') + '</a>' +
-          '<a class="cfp-plan cfp-best" data-cfp="buy-all" target="_blank" rel="noopener noreferrer"' + (buyAll ? ' href="' + esc(buyAll) + '"' : ' aria-disabled="true"') + '><strong>$19.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
+          '<a class="cfp-plan" data-cfp="buy-app" target="_blank" rel="noopener noreferrer"' + (buyApp ? ' href="' + esc(buyApp) + '"' : ' aria-disabled="true"') + '>' + (opts.appLicenseListed === false ? '<strong>$29.99</strong><span>All-Access Pass unlocks ' + esc(ctl.app.name) + ' Pro</span>' : '<strong>$4.99</strong><span>' + esc(ctl.app.name) + ' Pro license</span>') + '</a>' +
+          '<a class="cfp-plan cfp-best" data-cfp="buy-all" target="_blank" rel="noopener noreferrer"' + (buyAll ? ' href="' + esc(buyAll) + '"' : ' aria-disabled="true"') + '><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
         '</div>' +
         '<form data-cfp="form" novalidate>' +
           '<label for="cfp-key-' + ctl.app.slug + '">License key</label>' +
