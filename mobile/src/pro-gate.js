@@ -159,7 +159,7 @@
  *   <script>
  *     var pro = ClayFolksPro.init({
  *       app: 'soundscape-mixer',              // slug or 3-letter code
- *       buyAppUrl: 'https://payhip.com/b/XXXX',   // $4.99 app license (fill in after Payhip product exists)
+ *       buyAppUrl: 'https://payhip.com/b/y7GnI',   // $4.99 CytoMorph Lab Pro license
  *       buyAllUrl: 'https://payhip.com/b/YYYY',   // $29.99 All-Access Pass
  *       mount: '#pro-slot',                   // optional element for the status badge + Unlock Pro button
  *       freeLabel: 'Free Tier · ~25% features',
@@ -292,7 +292,7 @@
     '.cfp-modal p{margin:.35em 0}',
     '.cfp-brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a5b4fc;font-weight:700}',
     '.cfp-close{position:absolute;top:10px;right:12px;background:transparent;border:0;color:#cbd5e1;font-size:22px;cursor:pointer;line-height:1}',
-    '.cfp-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}',
+    '.cfp-plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}',
     '.cfp-plan{display:block;text-decoration:none;border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:12px;color:#e2e8f0;background:rgba(30,41,59,.7)}',
     '.cfp-plan strong{display:block;font-size:18px;color:#fff}',
     '.cfp-plan span{font-size:12px;color:#cbd5e1}',
@@ -328,6 +328,7 @@
     var freeLabel = opts.freeLabel || 'Free Tier · ~25% features';
     var buyApp = opts.buyAppUrl || '';
     var buyAll = opts.buyAllUrl || '';
+    var buyBundle = opts.buyBundleUrl || 'https://payhip.com/b/SZ2GI';
     var lastFocus = null;
 
     var badge = doc.createElement('button');
@@ -346,8 +347,9 @@
         '<h2 id="' + titleId + '">Unlock Pro · ' + esc(ctl.app.name) + '</h2>' +
         '<p class="cfp-status" data-cfp="status"></p>' +
         '<div class="cfp-plans">' +
-          '<a class="cfp-plan" data-cfp="buy-app" target="_blank" rel="noopener noreferrer"' + (buyApp ? ' href="' + esc(buyApp) + '"' : ' aria-disabled="true"') + '>' + (opts.appLicenseListed === false ? '<strong>$29.99</strong><span>All-Access Pass unlocks ' + esc(ctl.app.name) + ' Pro</span>' : '<strong>$4.99</strong><span>' + esc(ctl.app.name) + ' Pro license</span>') + '</a>' +
-          '<a class="cfp-plan cfp-best" data-cfp="buy-all" target="_blank" rel="noopener noreferrer"' + (buyAll ? ' href="' + esc(buyAll) + '"' : ' aria-disabled="true"') + '><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
+          '<a class="cfp-plan cfp-best" data-cfp="buy-app" target="_blank" rel="noopener noreferrer"' + (buyApp ? ' href="' + esc(buyApp) + '"' : ' aria-disabled="true"') + '><strong>$4.99</strong><span>' + esc(ctl.app.name) + ' Pro license</span></a>' +
+          '<a class="cfp-plan" data-cfp="buy-bundle" target="_blank" rel="noopener noreferrer" href="' + esc(buyBundle) + '"><strong>$24.99</strong><span>Bundle 2 · 10 new apps</span></a>' +
+          '<a class="cfp-plan" data-cfp="buy-all" target="_blank" rel="noopener noreferrer"' + (buyAll ? ' href="' + esc(buyAll) + '"' : ' aria-disabled="true"') + '><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
         '</div>' +
         '<form data-cfp="form" novalidate>' +
           '<label for="cfp-key-' + ctl.app.slug + '">License key</label>' +
@@ -524,9 +526,10 @@
     "slug": "cytomorph-lab",
     "code": "CML",
     "appName": "CytoMorph Lab",
-    "buyAppUrl": "https://payhip.com/b/DQT94",
+    "buyAppUrl": "https://payhip.com/b/y7GnI",
     "buyAllUrl": "https://payhip.com/b/DQT94",
-    "appLicenseListed": false
+    "buyBundleUrl": "https://payhip.com/b/SZ2GI",
+    "appLicenseListed": true
   };
   root.ClayFolksProConfig = CONFIG;
   if (typeof module === 'object' && module.exports && module.exports) module.exports.CONFIG = CONFIG;

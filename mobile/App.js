@@ -130,7 +130,7 @@ export default function App() {
               <TouchableOpacity style={[st.btn, st.ghost]} onPress={() => { ctl.lock(); setUnlocked(false); setMsg("Locked."); }}><Text style={st.btnText}>Clear / Lock</Text></TouchableOpacity>
             </View>
             {!!msg && <Text style={st.sub}>{msg}</Text>}
-            <Text style={st.sub}>Get the $29.99 ClayFolks All-Access Pass at payhip.com/b/DQT94</Text>
+            <Text style={st.sub}>Get CytoMorph Lab Pro ($4.99) at payhip.com/b/y7GnI, Bundle 2 with 10 new apps ($24.99) at payhip.com/b/SZ2GI, or the $29.99 ClayFolks All-Access Pass at payhip.com/b/DQT94</Text>
           </View>
         )}
         {tab === "slides" && (
